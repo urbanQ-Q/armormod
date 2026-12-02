@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "enchanttracers",
+  "version": "${version}",
+  "name": "Enchant Tracers",
+  "description": "Linie (tracery) do graczy z armorem z wybranymi enchantami. Ustawienia w menu ESC (prawy dolny róg).",
+  "authors": [],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.tracers.EnchantTracersClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
