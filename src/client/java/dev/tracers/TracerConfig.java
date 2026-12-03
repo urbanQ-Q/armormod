@@ -35,7 +35,7 @@ public class TracerConfig {
 
     public boolean enabled = true;
     public boolean requireAll = false;   // false = dowolny z wybranych, true = wszystkie wybrane
-    public int minLevel = 1;             // 1..5
+    public int minLevel = 1;             // 1..100
     public int distanceIndex = 0;        // indeks w DISTANCES
     public int lineWidth = 2;            // 1..5
     public int colorIndex = 0;           // indeks w COLORS
@@ -75,7 +75,7 @@ public class TracerConfig {
     }
 
     private void sanitize() {
-        minLevel = Math.max(1, Math.min(5, minLevel));
+        minLevel = Math.max(1, Math.min(100, minLevel));
         lineWidth = Math.max(1, Math.min(5, lineWidth));
         distanceIndex = Math.max(0, Math.min(DISTANCES.length - 1, distanceIndex));
         colorIndex = Math.max(0, Math.min(COLORS.length - 1, colorIndex));

@@ -3,6 +3,7 @@ package dev.tracers;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
+import net.minecraft.client.gui.widget.SliderWidget;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
@@ -47,9 +48,7 @@ public class TracerScreen extends Screen {
                 () -> Text.literal("Tryb: " + (c.requireAll ? "wszystkie wybrane" : "dowolny wybrany")),
                 () -> c.requireAll = !c.requireAll));
 
-        addDrawableChild(cycle(left, 52, w,
-                () -> Text.literal("Min. poziom: " + c.minLevel),
-                () -> c.minLevel = c.minLevel % 5 + 1));
+        addDrawableChild(new LevelSlider(left, 52, w, c));
         addDrawableChild(cycle(right, 52, w,
                 () -> Text.literal("Dystans: " + (TracerConfig.DISTANCES[c.distanceIndex] == 0
                         ? "bez limitu" : TracerConfig.DISTANCES[c.distanceIndex] + " m")),
@@ -90,6 +89,27 @@ public class TracerScreen extends Screen {
 
         addDrawableChild(ButtonWidget.builder(Text.literal("Gotowe"), b -> close())
                 .dimensions(cx - 100, 198, 200, 20).build());
+    }
+
+    /** Suwak minimalnego poziomu enchantu: 1-100. */
+    private static class LevelSlider extends SliderWidget {
+        private final TracerConfig cfg;
+
+        LevelSlider(int x, int y, int w, TracerConfig cfg) {
+            super(x, y, w, 20, Text.empty(), (cfg.minLevel - 1) / 99.0);
+            this.cfg = cfg;
+            updateMessage();
+        }
+
+        @Override
+        protected void updateMessage() {
+            setMessage(Text.literal("Min. poziom: " + cfg.minLevel));
+        }
+
+        @Override
+        protected void applyValue() {
+            cfg.minLevel = 1 + (int) Math.round(value * 99);
+        }
     }
 
     private Text enchLabel(String id, TracerConfig c) {
